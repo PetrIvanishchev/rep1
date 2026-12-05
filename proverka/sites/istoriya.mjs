@@ -292,4 +292,21 @@ export default async function (t) {
   });
 
   t.eyes('История, вид: «газетные вырезки» красивы, текст читается на фоне, страницы удобны на телефоне — принято глазами владелицей на первое время (2026-11-21)');
+
+  // ---------- Задание 6: текст абзацев читается на фоне ----------
+  await t.check('Задание 7.3: текст абзацев (не только слов заголовков) — контраст с фоном не меньше 4,5', async () => {
+    for (const url of PAGES) await onPage(url, o, async page => {
+      const ps = await page.$$eval('main p:not(.years)', els => els.map(p => {
+        const c = getComputedStyle(p);
+        return { text: p.textContent.trim().slice(0, 30), color: c.color, bg: c.backgroundColor };
+      }));
+      t.assert(ps.length > 0, `${url}: не найдено ни одного абзаца`);
+      const bodyBg = await page.$eval('body', b => getComputedStyle(b).backgroundColor);
+      ps.forEach(p => {
+        const bg = parseRgb(parseRgb(p.bg).a > 0 ? p.bg : bodyBg);
+        const cr = (Math.max(lum(bg), lum(parseRgb(p.color))) + .05) / (Math.min(lum(bg), lum(parseRgb(p.color))) + .05);
+        t.assert(cr >= 4.5, `${url}: абзац «${p.text}» контраст ${cr.toFixed(1)} с фоном, нужно 4,5`);
+      });
+    });
+  });
 }

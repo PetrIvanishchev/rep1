@@ -60,5 +60,22 @@ export default async function (t) {
     const r = await s.page.request.get(href);
     t.assert(r.status() === 200, `istoriya.html отвечает ${r.status()}`);
   });
+  await t.check('Задание 7.1: на экране 1280px ширина main не меньше 20rem', async () => {
+    const w = await s.page.$eval('main', m => m.getBoundingClientRect().width);
+    t.assert(w >= 320, `ширина main ${Math.round(w)}px, нужно минимум 320px (20rem)`);
+  });
+  await t.check('Задание 7.2: блок .box не перекрывает заголовок h1', async () => {
+    for (const width of [1280, 375]) {
+      const m = await t.open('/index.html', { wait: 'domcontentloaded', width });
+      try {
+        const overlap = await m.page.evaluate(() => {
+          const a = document.querySelector('h1').getBoundingClientRect();
+          const b = document.querySelector('.box').getBoundingClientRect();
+          return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        });
+        t.assert(!overlap, `на ${width}px .box перекрывает h1`);
+      } finally { await m.close(); }
+    }
+  });
   await s.close();
 }
