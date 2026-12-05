@@ -92,6 +92,18 @@
   }
   .slide-win95 .win95-body code { background: #c0c0c0; }
   .slide-win95 .win95-body .dim { color: #555; }
+
+  .plan { list-style: none; padding: 0; margin: 0; }
+  .plan li { margin-bottom: 4px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px; width: 100%;
+    font: inherit; color: inherit; text-align: left;
+    background: none; border: none; border-radius: 8px;
+    padding: 10px 8px; cursor: pointer;
+  }
+  .check-item:hover { background: var(--line); }
+  .check-item .box { flex: 0 0 auto; font-size: 1.3em; line-height: 1.1; }
+  .check-item.checked { color: var(--dim); text-decoration: line-through; }
 </style>
 </head>
 <body>
@@ -149,15 +161,36 @@
 <section class="slide">
   <h2>Ссылки</h2>
   <div class="links">
+    <a class="link-card" href="https://petrivanishchev.github.io/rep1/istoriya.html" target="_blank" rel="noopener">
+      <span class="label">1. История кино</span>
+      <span class="url">открыть →</span>
+    </a>
+    <a class="link-card" href="https://petrivanishchev.github.io/rep1/akkaunt.html" target="_blank" rel="noopener">
+      <span class="label">2. Создание аккаунта</span>
+      <span class="url">открыть →</span>
+    </a>
     <a class="link-card" href="https://petrivanishchev.github.io/rep1/" target="_blank" rel="noopener">
-      <span class="label">Сайт</span>
-      <span class="url">открыть сайт →</span>
+      <span class="label">3. Список фильмов</span>
+      <span class="url">открыть →</span>
     </a>
     <a class="link-card" href="https://github.com/PetrIvanishchev/rep1" target="_blank" rel="noopener">
-      <span class="label">Репозиторий — Taisiia</span>
+      <span class="label">4. Репозиторий — Taisiia</span>
       <span class="url">Taisiia / rep1</span>
     </a>
   </div>
+</section>
+
+<section class="slide">
+  <h2>Развлекухи</h2>
+  <p>Расписание на неделю со счётчиком событий — сделано за рамками заданий курса.</p>
+  <p class="dim">используя знания с курса, я иногда создавала своё</p>
+  <p class="dim">Страница: <code>razvlekuhi/index.html</code></p>
+</section>
+
+<section class="slide">
+  <h2>Работа с соавтором</h2>
+  <p>В «Задании 6» репозитория подключился соавтор: добавил счётчик событий за неделю (и сколько из них выполнено) в расписании, отдельным PR.</p>
+  <p class="dim">Параллельно, в другом своём репозитории, я сама добавила кнопку «Вернуть» после удаления таймера: 10 секунд на отмену, а при нескольких удалениях подряд плашки складываются в стопку.</p>
 </section>
 
 <section class="slide">
@@ -170,6 +203,12 @@
 </section>
 
 <section class="slide">
+  <h2>История сессий</h2>
+  <p>После каждого занятия — запись в <code>zapis-N.md</code>: что сделал ИИ, какими коммитами, что показал <code>./check.sh</code> и что принято.</p>
+  <p class="dim">Записи по сессиям целиком — в папке <code>zapisannye-sessii/</code>.</p>
+</section>
+
+<section class="slide">
   <h2>Итог</h2>
   <ol>
     <li>Два сайта сделаны по собственным заданиям и предикатам.</li>
@@ -178,9 +217,18 @@
   </ol>
 </section>
 
+<section class="slide">
+  <h2>План на будущее</h2>
+  <ul class="plan">
+    <li><button type="button" class="check-item"><span class="box" aria-hidden="true">☐</span> использовать Claude для составления портфолио для университета</button></li>
+    <li><button type="button" class="check-item"><span class="box" aria-hidden="true">☐</span> научиться лучше им пользоваться</button></li>
+    <li><button type="button" class="check-item"><span class="box" aria-hidden="true">☐</span> придумать, как можно использовать навык, полученный на курсе, для профессии в будущем</button></li>
+  </ul>
+</section>
+
 <nav class="nav">
   <button id="prevBtn" type="button">← Назад</button>
-  <span class="count dim"><span id="cur">1</span> / <span id="total">8</span></span>
+  <span class="count dim"><span id="cur">1</span> / <span id="total">12</span></span>
   <button id="nextBtn" type="button">Далее →</button>
 </nav>
 
@@ -203,6 +251,13 @@
     if (e.key === 'ArrowLeft') prevBtn.click();
   });
   render();
+
+  document.querySelectorAll('.check-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('checked');
+      btn.querySelector('.box').textContent = btn.classList.contains('checked') ? '☑' : '☐';
+    });
+  });
 </script>
 </body>
 </html>
